@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radium QR</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/qrious@4.0.2/dist/qrious.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app" data-theme="dark">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">Q</div>
+        <div>
+          <strong>Radium QR</strong>
+          <span>No-login QR generator</span>
+        </div>
+      </div>
+
+      <nav class="header-actions" aria-label="Page actions">
+        <div class="settings-menu">
+          <button id="settingsBtn" class="settings-trigger" type="button" aria-expanded="false" aria-controls="settingsPanel">
+            Settings
+            <span aria-hidden="true">⌄</span>
+          </button>
+          <div id="settingsPanel" class="settings-panel" hidden>
+            <label class="setting">
+              <span>Custom QR color</span>
+              <input id="qrColor" type="color" value="#14151a">
+            </label>
+            <label class="setting">
+              <span>Background color</span>
+              <input id="bgColor" type="color" value="#ffffff">
+            </label>
+            <div class="setting-block">
+              <span>QR size</span>
+              <div class="segments" aria-label="QR size">
+                <button class="size-btn active" data-size="normal" type="button">Normal</button>
+                <button class="size-btn" data-size="large" type="button">Large</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" aria-label="Toggle theme">☾</button>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <span class="pill">Interactive QR workspace</span>
+        <h1>Generate sharp QR codes for links, payments, WiFi, and more.</h1>
+        <p>Choose a mode, enter the details, tune the QR from the header, then download a clean PNG.</p>
+      </section>
+
+      <section class="workspace">
+        <aside class="modes">
+          <p class="label">Modes</p>
+          <div id="modeList"></div>
+        </aside>
+
+        <section class="panel">
+          <p id="activeMode" class="label">Website URL</p>
+          <form id="qrForm" class="form"></form>
+          <div class="actions">
+            <button id="generateBtn" class="btn primary" type="button">Generate QR</button>
+            <button id="downloadBtn" class="btn" type="button" disabled>Download PNG</button>
+            <button id="copyBtn" class="btn" type="button" disabled>Copy data</button>
+            <button id="clearBtn" class="btn ghost" type="button">Clear</button>
+          </div>
+        </section>
+
+        <section class="preview">
+          <div class="preview-head">
+            <p class="label">Preview</p>
+            <span id="status">Waiting</span>
+          </div>
+          <div class="qr-box">
+            <div class="qr-outline">
+              <p id="emptyState">Your QR preview appears here.</p>
+              <canvas id="qrCanvas" hidden></canvas>
+            </div>
+          </div>
+          <pre id="payload">No payload generated yet.</pre>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</body>
+</html>
